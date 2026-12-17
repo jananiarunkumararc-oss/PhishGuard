@@ -7,11 +7,13 @@ load_dotenv()
 
 API_KEY = os.getenv("GOOGLE_SAFE_BROWSING_API_KEY")
 
-API_URL = (
-    "https://safebrowsing.googleapis.com/v4/"
-    "threatMatches:find"
-)
-
+if not API_KEY:
+    try:
+        import streamlit as st
+        API_KEY = st.secrets.get("GOOGLE_SAFE_BROWSING_API_KEY")
+    except Exception:
+        API_KEY = None
+API_URL = "https://safebrowsing.googleapis.com/v4/threatMatches:find"
 
 def check_url(url):
     """Check a URL against Google's Safe Browsing database."""
