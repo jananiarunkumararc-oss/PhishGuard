@@ -1,4 +1,4 @@
 streamlit
-pytest
 requests
-tldextract
+python-dotenv
+pytest
